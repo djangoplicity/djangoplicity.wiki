@@ -1,6 +1,6 @@
 # Font
 
-Ubuntu: https://fonts.google.com/specimen/Ubuntu
+Ubuntu Bold: https://fonts.google.com/specimen/Ubuntu
 
 # Background color
 
