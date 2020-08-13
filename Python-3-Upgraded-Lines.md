@@ -1,0 +1,39 @@
+This is a list of Upgraded Lines in the process of adding Python 3 Support
+
+## 'Calendar' object has no attribute 'as_string'
+
+### From
+```python
+return cal.as_string()
+```
+
+### To
+```python
+return cal.to_ical()
+```
+
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/33/commits/f5fb8cc70295f2a47adf2fc6d0e5227344ff88f1
+
+### Documentation
+- https://github.com/collective/icalendar/issues/32
+
+## ModuleNotFoundError: No module named 'dp_settings'
+
+In Python 3 the import systems changed to absolute imports, that's why we should explicitly tell that an import is relative.
+
+### From
+```python
+from dp_settings import *
+```
+
+### To
+```python
+from .dp_settings import *
+```
+
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/33/commits/1fccff3d400ff49145e0d7fe7974e2badd356fec
+
+### Documentation
+- https://docs.python.org/2.5/whatsnew/pep-328.html
