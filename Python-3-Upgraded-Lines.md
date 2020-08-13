@@ -20,6 +20,26 @@ from django.utils.encoding import force_text
 ### Documentation
 - https://docs.djangoproject.com/en/1.11/topics/python3/#string-handling
 
+## ImportError: cannot import name 'smart_unicode' from 'django.utils.encoding' 
+
+Django implements this method for backward compatibility in Python 2 only, in Python 3 the same is implemented by `smart_text`
+
+### From
+```python
+from django.utils.encoding import smart_unicode
+```
+
+### To
+```python
+from django.utils.encoding import smart_text
+```
+
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/23/commits/2d6994f33c5eead93a8f7ee2847543220ba7ec68
+
+### Documentation
+- https://docs.djangoproject.com/en/1.11/topics/python3/#string-handling
+
 ## 'Calendar' object has no attribute 'as_string'
 
 ### From
