@@ -1,4 +1,4 @@
-This is a list of Upgraded Lines in the process of adding Python 3 Support
+This is a list of manually Upgraded Lines in the process of adding Python 3 Support
 
 ## 'Calendar' object has no attribute 'as_string'
 
