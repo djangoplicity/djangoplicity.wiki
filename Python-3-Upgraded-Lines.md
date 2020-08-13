@@ -37,3 +37,23 @@ from .dp_settings import *
 
 ### Documentation
 - https://docs.python.org/2.5/whatsnew/pep-328.html
+
+## ImportError: cannot import name 'force_unicode' from 'django.utils.encoding' 
+
+Django has this method as a backward compatibility method thas doesn't apply to Python 3
+
+### From
+```python
+from django.utils.encoding import force_unicode
+```
+
+### To
+```python
+from django.utils.encoding import force_text
+```
+
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/33/commits/1fccff3d400ff49145e0d7fe7974e2badd356fec
+
+### Documentation
+- https://docs.djangoproject.com/en/1.11/topics/python3/#string-handling
