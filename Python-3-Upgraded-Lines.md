@@ -40,7 +40,7 @@ from .dp_settings import *
 
 ## ImportError: cannot import name 'force_unicode' from 'django.utils.encoding' 
 
-Django has this method as a backward compatibility method thas doesn't apply to Python 3
+Django implements this method for backward compatibility in Python 2 only, in Python 3 the same is implemented by `force_text`
 
 ### From
 ```python
@@ -53,7 +53,7 @@ from django.utils.encoding import force_text
 ```
 
 ### Commit
-- https://github.com/djangoplicity/djangoplicity/pull/33/commits/1fccff3d400ff49145e0d7fe7974e2badd356fec
+- https://github.com/djangoplicity/djangoplicity/pull/23/commits/5cdc4e4a59eb40a34ae670fa87588328d95432db
 
 ### Documentation
 - https://docs.djangoproject.com/en/1.11/topics/python3/#string-handling
