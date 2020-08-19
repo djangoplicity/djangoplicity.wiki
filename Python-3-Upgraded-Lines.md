@@ -17,6 +17,64 @@ from django.utils.encoding import force_text
 ### Documentation
 - https://docs.djangoproject.com/en/1.11/topics/python3/#string-handling
 
+## TypeError: 'mappingproxy' object does not support item assignment
+
+Since Python 3.3, Class Attributes cannot be assigned via `Class.__dict_[new_class_attribute] = 'new value'`, because the `__dict__` of a class is now a mapping proxy that is read-only, therefore a different function to dynamically add attributes to classes is required, in this case: `setattr`.
+
+### From
+```python
+def add_model_value( attrs, value, name ):
+    if name in attrs:
+        raise ImproperlyConfigured( _( 'Cannot add attribute to Model from Archive - attribute name %s already exists' % name ) )
+    attrs[name] = value
+
+
+def add_field( metaclass, attrs, name, default_value, fieldclass, **field_kwargs ):
+    try:
+        value = getattr( metaclass, name )
+    except AttributeError:
+        value = default_value
+        add_model_value( metaclass.__dict__, value, name )
+
+    if value:
+        try:
+            field_name = getattr( metaclass, '%s_fieldname' % name )
+        except AttributeError:
+            field_name = name
+            add_model_value( metaclass.__dict__, field_name, '%s_fieldname' % name )
+        add_model_field( attrs, fieldclass, field_name, **field_kwargs )
+```
+### To
+```python
+def add_model_value( metaclass, value, name ):
+    if name in metaclass.__dict__:
+        raise ImproperlyConfigured( _( 'Cannot add attribute to Model from Archive - attribute name %s already exists' % name ) )
+    setattr(metaclass, name, value)
+
+
+def add_field( metaclass, attrs, name, default_value, fieldclass, **field_kwargs ):
+    try:
+        value = getattr( metaclass, name )
+    except AttributeError:
+        value = default_value
+        add_model_value( metaclass, value, name )
+
+    if value:
+        try:
+            field_name = getattr( metaclass, '%s_fieldname' % name )
+        except AttributeError:
+            field_name = name
+            add_model_value( metaclass, field_name, '%s_fieldname' % name )
+        add_model_field( attrs, fieldclass, field_name, **field_kwargs )
+```
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/23/commits/4877d4795f649fab86c6962ce24130899186e7b7
+### Documentation
+- https://docs.python.org/3/library/types.html#types.MappingProxyType
+- https://stackoverflow.com/a/32720603/4873750
+- https://docs.python.org/2/library/functions.html#setattr
+- https://www.toptal.com/python/python-class-attributes-an-overly-thorough-guide
+
 ## ImportError: cannot import name 'smart_unicode' from 'django.utils.encoding' 
 
 Django implements this method for backward compatibility in Python 2 only, in Python 3 the same is implemented by `smart_text`
