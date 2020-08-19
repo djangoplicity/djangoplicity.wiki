@@ -145,3 +145,28 @@ from .dp_settings import *
 - https://github.com/djangoplicity/djangoplicity/pull/33/commits/1fccff3d400ff49145e0d7fe7974e2badd356fec
 ### Documentation
 - https://docs.python.org/2.5/whatsnew/pep-328.html
+
+## Syntax error unpacking tuples in lambda function
+
+In Python 2, unpacking a tuple inside lambda functions parameters was allowed, but it was removed in [Python 3.0](https://www.python.org/dev/peps/pep-3113/)
+
+### From
+```python
+def _get_ordered(obj, klass):
+    fields = [(name, o) for name, o in list(obj.__dict__.items()) if isinstance(o, klass)]
+    fields.sort(lambda (name1, obj1), (name2, obj2): cmp(obj1.creation_counter, obj2.creation_counter))
+    return fields
+```
+### To
+```python
+def _get_ordered(obj, klass):
+    fields = [(name, o) for name, o in list(obj.__dict__.items()) if isinstance(o, klass)]
+    fields.sort(lambda tuple1, tuple2: cmp(tuple1[1].creation_counter, tuple2[1].creation_counter))
+    return fields
+```
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/23/commits/3b73836018f8a2c7e261215a28246cc27da6eddd
+### Documentation
+- https://www.python.org/dev/peps/pep-3113/
+- https://stackoverflow.com/questions/11328312/python-lambda-does-not-accept-tuple-argument
+
