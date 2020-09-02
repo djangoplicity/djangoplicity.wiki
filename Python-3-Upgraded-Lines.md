@@ -170,3 +170,52 @@ def _get_ordered(obj, klass):
 - https://www.python.org/dev/peps/pep-3113/
 - https://stackoverflow.com/questions/11328312/python-lambda-does-not-accept-tuple-argument
 
+## Decoding str is not supported
+
+In this case, there was not a simple solution, it was necessary to check the Python version to keep the same code for Python 2, and solve the issue only for Python3
+
+### From
+```python
+            for row in report_result.rows:
+                cells = []
+
+                for x in row:
+                    if isinstance( x, str ):
+                        cells.append( str(x, encoding='utf8' ).encode(encoding) )
+                    elif isinstance( x, str ):
+                        cells.append( x.encode( encoding ) )
+                    else:
+                        cells.append( str(x).encode(encoding) )
+
+                    # Replace newlines in fields to prevent problems with loading
+                    # CSV file.
+                    cells = [x.replace("\r\n", '  ') for x in cells]
+                    cells = [x.replace("\n", '   ') for x in cells]
+```
+### To
+```python
+            for row in report_result.rows:
+                import sys
+
+                cells = []
+
+                for x in row:
+                    if sys.version_info[0] < 3:
+                        if isinstance( x, str ):
+                            cells.append( x.encode( encoding ) )
+                        else:
+                            cells.append( str(x).encode(encoding) )
+                    else:
+                        cells.append(x)
+
+                    # Replace newlines in fields to prevent problems with loading
+                    # CSV file.
+                    cells = [x.replace("\r\n", '  ') for x in cells]
+                    cells = [x.replace("\n", '   ') for x in cells]
+```
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/23/commits/7b204bb439a3b117bd94d553396733d79bf73323
+### Documentation
+- https://stackoverflow.com/questions/9079036/how-do-i-detect-the-python-version-at-runtime
+
+
