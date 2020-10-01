@@ -218,4 +218,23 @@ In this case, there was not a simple solution, it was necessary to check the Pyt
 ### Documentation
 - https://stackoverflow.com/questions/9079036/how-do-i-detect-the-python-version-at-runtime
 
+## TypeError: 'cmp' is an invalid keyword argument for sort()
+
+The `cmp` argument of the method sort has been removed in Python 3, but there is a new `key` argument that can be used and transform the old parameter into the new one using the `cmp_to_key` from the `functools` library.
+
+### From
+```python
+fileslist = sorted(os.listdir(tiles_dir), cmp=tile_cmp)
+```
+### To
+```python
+from functools import cmp_to_key
+fileslist = sorted(os.listdir(tiles_dir), key=cmp_to_key(tile_cmp))
+```
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/46/commits/436bb0f1adaba6b73af716b6efde7b83adbb64bd
+### Documentation
+- https://docs.python.org/3/howto/sorting.html#the-old-way-using-the-cmp-parameter
+- https://docs.python.org/3/library/functools.html#functools.cmp_to_key
+- https://stackoverflow.com/questions/28502774/typeerror-cmp-is-an-invalid-keyword-argument-for-this-function
 
