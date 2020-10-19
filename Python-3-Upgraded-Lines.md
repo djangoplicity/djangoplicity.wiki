@@ -238,3 +238,25 @@ fileslist = sorted(os.listdir(tiles_dir), key=cmp_to_key(tile_cmp))
 - https://docs.python.org/3/library/functools.html#functools.cmp_to_key
 - https://stackoverflow.com/questions/28502774/typeerror-cmp-is-an-invalid-keyword-argument-for-this-function
 
+## TypeError: Unicode-objects must be encoded before hashing
+
+Hashlib receives a bytes-like object as parameter for hashing data. In Python 3, the default storing of strings is unicode, so the string must be encoded before hashing.
+
+### From
+```python
+email_hash = hashlib.md5(email).hexdigest()
+...
+m.update(list_id)
+```
+### To
+```python
+email_hash = hashlib.md5(str(email).encode("utf-8")).hexdigest()
+...
+m.update(str(uuid).encode("utf-8"))
+```
+### Commit
+- https://github.com/djangoplicity/djangoplicity-newsletters/commit/69577f7a728becfc7ca46379c70fc31443b4e7a8
+### Documentation
+- https://docs.python.org/3/library/hashlib.html
+- https://stackoverflow.com/questions/7585307/how-to-correct-typeerror-unicode-objects-must-be-encoded-before-hashing
+- https://www.xspdf.com/resolution/51003779.html
