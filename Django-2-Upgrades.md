@@ -2,7 +2,7 @@ This is a list of manually Upgraded Lines in the process of adding Django 2 Supp
 
 ## django.core.exceptions.ImproperlyConfigured: Passing a 3-tuple to include() is not supported. Pass a 2-tuple containing the list of patterns and app_name, and provide the namespace argument to include() instead.
 
-Since Django 2 passing the urls of a custom admin site doesn't required include as it have remove on of its definitions:
+Since Django 2 passing the urls of a custom admin site doesn't required include as it has removed one of its definitions:
 
 ### From
 ```python
