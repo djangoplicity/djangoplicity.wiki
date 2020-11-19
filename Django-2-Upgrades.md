@@ -230,3 +230,28 @@ self.get_manager_base_class(related_model=self.field.remote_field.model),
 
 ### Commit
 - https://github.com/djangoplicity/djangoplicity/pull/63
+
+## render() got an unexpected keyword argument 'renderer'
+backward-incompatible change in Django 2.1:
+
+You may have subclassed `django.forms.widgets.Widget` in your code, or in the code of one of your dependencies. The code may look like this:
+
+```python
+class StaticTextWidget (forms.widgets.TextInput):
+    """ display text from a field, and use a hidden form to carry its data """
+    def render(self, name, value, attrs=None):
+        if attrs is None:
+            attrs = {}
+        final_attrs = self.build_attrs(attrs, {'type': 'hidden', 'name': name})
+
+        final_attrs['value'] = value
+
+        return mark_safe(u'<div style="font-weight:bold">%s<input%s /></div>' % (value, flatatt(final_attrs)))
+```
+You need to fix the method signature of `render`, so that it looks like this:
+
+```python
+def render(self, name, value, attrs=None, renderer=None):
+````
+
+https://stackoverflow.com/a/52039655/14622780
