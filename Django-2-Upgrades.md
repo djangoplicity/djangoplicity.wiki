@@ -254,4 +254,6 @@ You need to fix the method signature of `render`, so that it looks like this:
 def render(self, name, value, attrs=None, renderer=None):
 ````
 
-https://stackoverflow.com/a/52039655/14622780
+### Documentation
+- https://stackoverflow.com/a/52039655/14622780
+- https://docs.djangoproject.com/en/2.1/releases/2.1/#features-removed-in-2-1
