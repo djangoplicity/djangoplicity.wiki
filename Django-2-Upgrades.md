@@ -15,6 +15,17 @@ url( r'^admin/system/', adminlogs_site.urls, { 'extra_context': { 'ADMINLOGS_SIT
 url( r'^admin/', admin_site.urls, { 'extra_context': { 'ADMIN_SITE': True }  } ),
 ```
 
+Another posible situation is having the need to specify the `app_name`, for these situations, we can proceed as follows:
+
+### From
+```
+url( r'^admin/cache/', include( 'djangoplicity.cache.urls', namespace="admincache_site", app_name="cache" ) ),
+```
+### To
+```
+url( r'^admin/cache/', include( ('djangoplicity.cache.urls', "cache"), namespace="admincache_site" ) ),
+```
+
 ### Documentation
 - https://stackoverflow.com/questions/44130643/django-admin-urls
 - https://docs.djangoproject.com/en/2.2/ref/urls/#include
