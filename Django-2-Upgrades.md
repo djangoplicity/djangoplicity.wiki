@@ -208,4 +208,25 @@ def __set__(self, instance, value):
 - https://github.com/django/django/blob/stable/1.11.x/django/db/models/fields/related_descriptors.py
 
 ### Commit
-- https://github.com/djangoplicity/djangoplicity/pull/60/files
+- https://github.com/djangoplicity/djangoplicity/pull/60/filesbject has no attribute 'cache_name'
+
+
+## 'ManyToManyRel' object has no attribute 'to'
+
+`ForeignObjectRel.to` was removed in Django 2 in favor of `ForeignObjectRel.model`
+
+### From
+```python
+self.get_manager_base_class(related_model=self.field.remote_field.to),
+```
+### To
+```python
+self.get_manager_base_class(related_model=self.field.remote_field.model),
+```
+
+### Documentation
+- https://github.com/django/django/blob/stable/2.0.x/django/db/models/fields/reverse_related.py
+- https://github.com/django/django/blob/stable/1.11.x/django/db/models/fields/reverse_related.py
+
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/63
