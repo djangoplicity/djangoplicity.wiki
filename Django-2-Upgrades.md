@@ -257,3 +257,31 @@ def render(self, name, value, attrs=None, renderer=None):
 ### Documentation
 - https://stackoverflow.com/a/52039655/14622780
 - https://docs.djangoproject.com/en/2.1/releases/2.1/#features-removed-in-2-1
+
+## 'GenerateNewsletterForm' object has no attribute '_css_lists'
+This method is used like helper function for rendering an admin view, is called media of NewsletterAdmin class and add it the form that was send by context, in django 2.2 did change the way of add media, generating error, the way correct would to add the object media of the form as follows `media += context['adminform'].media`, but this shows three times the same widget.
+````python
+def _render_admin_view( self, request, template, context ):
+
+        opts = self.model._meta
+
+        media = self.media
+        
+        if 'adminform' in context:
+            media += context['adminform']
+
+        defaults = {
+            'app_label': opts.app_label,
+            'opts': opts,
+            'media': media,
+        }
+        defaults.update( context )
+
+        return render(request, template, defaults)
+````
+### Documentation
+- https://docs.djangoproject.com/en/1.11/_modules/django/forms/widgets/
+- https://docs.djangoproject.com/fr/2.2/_modules/django/forms/widgets/
+- https://docs.djangoproject.com/en/2.2/topics/forms/media/
+- https://docs.djangoproject.com/en/2.2/topics/forms/media/#assets-as-a-static-definition
+- https://docs.djangoproject.com/en/2.2/releases/2.2/
