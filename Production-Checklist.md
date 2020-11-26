@@ -1,5 +1,3 @@
-# Production Checklist
-
 - [x] Docker compose config for production
 - [x] Docker compose restart policies
 - [x] Credentials management using environment variables or `.env` file
