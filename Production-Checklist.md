@@ -1,0 +1,32 @@
+# Production Checklist
+
+- [x] Docker compose config for production
+- [x] Docker compose restart policies
+- [x] Credentials management using environment variables or `.env` file
+- [x] Django settings for production using environment variables
+- [] Create droplet
+- [] Create and attach volume to the droplet
+- [] Point docker volumes to Digital Ocean volume
+- [] Disable DEBUG mode
+- [] Production startup command (using gunicorn, performing migrations, collecting statics)
+- [] Serve statics from Nginx container
+- [] Production deployment instructions in README
+- [] Create Digital Ocean Managed Database
+- [] Migrate database
+- [] Migrate archive files
+- [] DNS config for new domains
+- [] Reverse proxy server with Nginx
+- [] SSL in reverse proxy
+- [] Change Django site name and domain
+- [] Update Django superuser credentials
+- [] Protected Flower monitoring
+- [] Config Memcached
+- [] Config SMTP server credentials for sending transactional emails with Mailgun
+- [] Youtube API Config
+- [] When having the domain configured update ALLOWED_HOSTS and Nginx server names
+- [] Configure Timezone
+- [] Configure URLs scheme when having HTTPS
+- [] Configure Newsletters
+- [] Configure and test CDN
+- [] Perform manual testing checklist
+- [] Update DNS records of old domain
