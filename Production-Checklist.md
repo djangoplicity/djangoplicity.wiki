@@ -2,6 +2,7 @@
 - [x] Docker compose restart policies
 - [x] Credentials management using environment variables or `.env` file
 - [x] Django settings for production using environment variables
+- [ ] Configure Timezone in Dockerfile and Settings
 - [ ] Create droplet
 - [ ] Create and attach volume to the droplet
 - [ ] Point docker volumes to Digital Ocean volume
@@ -19,12 +20,13 @@
 - [ ] Update Django superuser credentials
 - [ ] Protected Flower monitoring
 - [ ] Config Memcached
-- [ ] Config SMTP server credentials for sending transactional emails with Mailgun
+- [ ] Config SMTP server credentials for sending transactional emails
 - [ ] Youtube API Config
 - [ ] When having the domain configured update ALLOWED_HOSTS and Nginx server names
 - [ ] Configure Timezone
 - [ ] Configure URLs scheme when having HTTPS
 - [ ] Configure Newsletters
 - [ ] Configure and test CDN
+- [ ] Configure ImageMagick policy.xml
 - [ ] Perform manual testing checklist
 - [ ] Update DNS records of old domain
