@@ -3,8 +3,10 @@
 - [x] Credentials management using environment variables or `.env` file
 - [x] Django settings for production using environment variables
 - [ ] Configure Timezone in Dockerfile and Settings
-- [ ] Create droplet
-- [ ] Create and attach volume to the droplet
+- [x] Create droplet
+- [x] Create and attach volume to the droplet
+- [x] Create new user with sudo access to avoid using root user
+- [ ] Create same user as in the Dockerfile (Ejm: hubbleadm)
 - [ ] Point docker volumes to Digital Ocean volume
 - [ ] Disable DEBUG mode
 - [ ] Production startup command (using gunicorn, performing migrations, collecting statics)
