@@ -34,5 +34,6 @@
 - [ ] Configure ImageMagick policy.xml
 - [ ] Perform manual testing checklist
 - [ ] Update DNS records of old domain
+- [ ] Redirect www to non-www
 - [ ] Ensure ESO's dependencies server keeps maintained
 - [ ] Configure Firewall in Droplet
