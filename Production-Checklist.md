@@ -31,3 +31,4 @@
 - [ ] Perform manual testing checklist
 - [ ] Update DNS records of old domain
 - [ ] Ensure ESO's dependencies server keeps maintained
+- [ ] Configure Firewall in Droplet
