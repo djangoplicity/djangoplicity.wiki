@@ -22,7 +22,7 @@
 - [ ] Config Memcached
 - [ ] Config SMTP server credentials for sending transactional emails
 - [ ] Youtube API Config
-- [ ] When having the domain configured update ALLOWED_HOSTS and Nginx server names
+- [ ] When having the domain configured, update ALLOWED_HOSTS and Nginx server names
 - [ ] Configure Timezone
 - [ ] Configure URLs scheme when having HTTPS
 - [ ] Configure Newsletters
