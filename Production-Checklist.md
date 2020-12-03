@@ -7,15 +7,16 @@
 - [x] Create and attach volume to the droplet
 - [x] Create new user with sudo access to avoid using root user
 - [x] Create same user as in the Dockerfile (Ejm: hubbleadm)
+- [x] Create Digital Ocean Managed Database
+- [x] Migrate database
 - [x] Clone repository
 - [x] Create `.env` file with 640 permissions and add required variables
+- [ ] In case products was upgraded to products2 migrate the tables
 - [ ] Point docker volumes to Digital Ocean volume
 - [ ] Disable DEBUG mode
 - [ ] Production startup command (using gunicorn, performing migrations, collecting statics)
 - [ ] Serve statics from Nginx container
 - [ ] Production deployment instructions in README
-- [x] Create Digital Ocean Managed Database
-- [x] Migrate database
 - [ ] Migrate archive files
 - [ ] DNS config for new domains
 - [ ] Reverse proxy server with Nginx
