@@ -2,18 +2,20 @@
 - [x] Docker compose restart policies
 - [x] Credentials management using environment variables or `.env` file
 - [x] Django settings for production using environment variables
-- [ ] Configure Timezone in Dockerfile and Settings
+- [x] Configure Timezone in Dockerfile and Settings
 - [x] Create droplet
 - [x] Create and attach volume to the droplet
 - [x] Create new user with sudo access to avoid using root user
-- [ ] Create same user as in the Dockerfile (Ejm: hubbleadm)
+- [x] Create same user as in the Dockerfile (Ejm: hubbleadm)
+- [x] Clone repository
+- [x] Create `.env` file with 640 permissions and add required variables
 - [ ] Point docker volumes to Digital Ocean volume
 - [ ] Disable DEBUG mode
 - [ ] Production startup command (using gunicorn, performing migrations, collecting statics)
 - [ ] Serve statics from Nginx container
 - [ ] Production deployment instructions in README
-- [ ] Create Digital Ocean Managed Database
-- [ ] Migrate database
+- [x] Create Digital Ocean Managed Database
+- [x] Migrate database
 - [ ] Migrate archive files
 - [ ] DNS config for new domains
 - [ ] Reverse proxy server with Nginx
@@ -25,7 +27,6 @@
 - [ ] Config SMTP server credentials for sending transactional emails
 - [ ] Youtube API Config
 - [ ] When having the domain configured, update ALLOWED_HOSTS and Nginx server names
-- [ ] Configure Timezone
 - [ ] Configure URLs scheme when having HTTPS
 - [ ] Configure Newsletters
 - [ ] Configure and test CDN
