@@ -16,11 +16,12 @@
 - [ ] Disable DEBUG mode
 - [ ] Production startup command (using gunicorn, performing migrations, collecting statics)
 - [ ] Serve statics from Nginx container
-- [ ] Production deployment instructions in README
-- [ ] Migrate archive files
+- [x] Production deployment instructions in README
+- [x] Migrate archive files
 - [ ] DNS config for new domains
-- [ ] Reverse proxy server with Nginx
-- [ ] SSL in reverse proxy
+- [x] Configure load balancer
+- [x] Reverse proxy server with Nginx
+- [x] SSL in reverse proxy or load balancer
 - [ ] Change Django site name and domain
 - [ ] Update Django superuser credentials
 - [ ] Protected Flower monitoring
@@ -34,6 +35,6 @@
 - [ ] Configure ImageMagick policy.xml
 - [ ] Perform manual testing checklist
 - [ ] Update DNS records of old domain
-- [ ] Redirect www to non-www
+- [x] Redirect www to non-www
 - [ ] Ensure ESO's dependencies server keeps maintained
-- [ ] Configure Firewall in Droplet
+- [x] Configure Firewall in Droplet
