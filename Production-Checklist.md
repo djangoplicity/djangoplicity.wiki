@@ -39,3 +39,4 @@
 - [ ] Ensure ESO's dependencies server keeps maintained
 - [x] Configure Firewall in Droplet
 - [ ] Test restart policies
+- [ ] Support legacy media URLs
