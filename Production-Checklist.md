@@ -11,17 +11,17 @@
 - [x] Migrate database
 - [x] Clone repository
 - [x] Create `.env` file with 640 permissions and add required variables
-- [ ] In case products was upgraded to products2 migrate the tables (Ejm: ALTER TABLE products_logo RENAME TO products2_logo;)
-- [ ] Point docker volumes to Digital Ocean volume
-- [ ] Disable DEBUG mode
+- [x] Point docker volumes to Digital Ocean volume
+- [x] Disable DEBUG mode
 - [ ] Production startup command (using gunicorn, performing migrations, collecting statics)
-- [ ] Serve statics from Nginx container
+- [x] Serve statics from Nginx container
 - [x] Production deployment instructions in README
 - [x] Migrate archive files
-- [ ] DNS config for new domains
+- [x] DNS config for new domain
 - [x] Configure load balancer
 - [x] Reverse proxy server with Nginx
 - [x] SSL in reverse proxy or load balancer
+- [ ] In case products was upgraded to products2 migrate the tables (Ejm: ALTER TABLE products_logo RENAME TO products2_logo;)
 - [ ] Change Django site name and domain
 - [ ] Update Django superuser credentials
 - [ ] Protected Flower monitoring
@@ -31,7 +31,8 @@
 - [ ] When having the domain configured, update ALLOWED_HOSTS and Nginx server names
 - [ ] Configure URLs scheme when having HTTPS
 - [ ] Configure Newsletters
-- [ ] Configure and test CDN
+- [x] Configure and test CDN
+- [ ] Update CDN credentials to new account
 - [ ] Configure ImageMagick policy.xml
 - [ ] Perform manual testing checklist
 - [ ] Update DNS records of old domain
