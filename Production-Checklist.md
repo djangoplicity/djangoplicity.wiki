@@ -41,3 +41,4 @@
 - [x] Configure Firewall in Droplet
 - [ ] Test restart policies
 - [ ] Support legacy media URLs
+- [ ] Protected archives in NGINX
