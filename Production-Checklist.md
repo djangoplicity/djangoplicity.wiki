@@ -38,3 +38,4 @@
 - [x] Redirect www to non-www
 - [ ] Ensure ESO's dependencies server keeps maintained
 - [x] Configure Firewall in Droplet
+- [ ] Test restart policies
