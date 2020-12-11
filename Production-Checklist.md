@@ -27,7 +27,7 @@
 - [ ] Protected Flower monitoring
 - [ ] Config Memcached
 - [ ] Config SMTP server credentials for sending transactional emails
-- [ ] Youtube API Config
+- [ ] YouTube API Config
 - [ ] When having the domain configured, update ALLOWED_HOSTS and Nginx server names
 - [ ] Configure URLs scheme when having HTTPS
 - [ ] Configure Newsletters
@@ -42,3 +42,4 @@
 - [ ] Test restart policies
 - [ ] Support legacy media URLs
 - [ ] Protected archives in NGINX
+- [ ] Update newsletters forms to save to new Mailchimp/Contacts
