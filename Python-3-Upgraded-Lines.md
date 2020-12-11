@@ -260,3 +260,21 @@ m.update(str(uuid).encode("utf-8"))
 - https://docs.python.org/3/library/hashlib.html
 - https://stackoverflow.com/questions/7585307/how-to-correct-typeerror-unicode-objects-must-be-encoded-before-hashing
 - https://www.xspdf.com/resolution/51003779.html
+
+## AttributeError: type object 'BeautifulStoneSoup' has no attribute 'HTML_ENTITIES'
+
+BeuatifulSoup 4 no longer supports BeautifulStoneSoup and it always encodes HTML_ENTITIES
+
+### From
+```python
+BeautifulStoneSoup(value, convertEntities=BeautifulStoneSoup.HTML_ENTITIES)
+```
+### To
+```python
+BeautifulSoup(value, 'xml')
+```
+### Commit
+- https://github.com/djangoplicity/djangoplicity/pull/68/
+### Documentation
+- https://stackoverflow.com/questions/11856011/beautifulsoup-has-no-attribute-html-entities
+- https://www.crummy.com/software/BeautifulSoup/bs4/doc/#entities
