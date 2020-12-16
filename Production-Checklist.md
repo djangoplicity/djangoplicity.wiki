@@ -28,7 +28,7 @@
 - [ ] Config Memcached
 - [ ] Config SMTP server credentials for sending transactional emails
 - [ ] YouTube API Config
-- [ ] When having the domain configured, update ALLOWED_HOSTS and Nginx server names
+- [x] When having the domain configured, update ALLOWED_HOSTS and Nginx server names
 - [ ] Configure URLs scheme when having HTTPS
 - [ ] Configure Newsletters
 - [x] Configure and test CDN
@@ -40,6 +40,6 @@
 - [ ] Ensure ESO's dependencies server keeps maintained
 - [x] Configure Firewall in Droplet
 - [ ] Test restart policies
-- [ ] Support legacy media URLs
+- [x] Support legacy media URLs
 - [ ] Protected archives in NGINX
 - [ ] Update newsletters forms to save to new Mailchimp/Contacts
