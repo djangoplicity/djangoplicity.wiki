@@ -21,7 +21,8 @@
 - [x] Configure load balancer
 - [x] Reverse proxy server with Nginx
 - [x] SSL in reverse proxy or load balancer
-- [ ] In case products was upgraded to products2 migrate the tables (Ejm: ALTER TABLE products_logo RENAME TO products2_logo;)
+- [ ] In case products was upgraded to products2 migrate the tables (Ejm: ALTER TABLE products_logo RENAME TO products2_logo;) 
+- [ ] In case of products upgraded to products2 fake the migrations (./manage.py migrate products2 --fake) 
 - [ ] Change Django site name and domain
 - [ ] Update Django superuser credentials
 - [ ] Protected Flower monitoring
