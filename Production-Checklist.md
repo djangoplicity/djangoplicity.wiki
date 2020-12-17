@@ -44,3 +44,4 @@
 - [x] Support legacy media URLs
 - [ ] Protected archives in NGINX
 - [ ] Update newsletters forms to save to new Mailchimp/Contacts
+- [ ] Update domain and display name of Django Site
