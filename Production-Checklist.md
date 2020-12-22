@@ -25,7 +25,7 @@
 - [x] In case of products upgraded to products2 fake the migrations (./manage.py migrate products2 --fake) 
 - [ ] Change Django site name and domain
 - [ ] Update Django superuser credentials
-- [ ] Protected Flower monitoring
+- [x] Flower in /admin/tasks/ using Nginx
 - [ ] Config Memcached
 - [ ] Config SMTP server credentials for sending transactional emails
 - [ ] YouTube API Config
@@ -45,6 +45,7 @@
 
 ## NEXT
 
+- [ ] Protected Flower monitoring with user and password
 - [ ] Protected archives in NGINX
 - [ ] Update newsletters forms to save to new Mailchimp/Contacts
 - [ ] Ensure ESO's dependencies server keeps maintained
