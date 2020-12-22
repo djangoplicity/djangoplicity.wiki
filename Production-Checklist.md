@@ -13,7 +13,7 @@
 - [x] Create `.env` file with 640 permissions and add required variables
 - [x] Point docker volumes to Digital Ocean volume
 - [x] Disable DEBUG mode
-- [ ] Production startup command (using gunicorn, performing migrations, collecting statics)
+- [x] Production startup command (using gunicorn, performing migrations, collecting statics)
 - [x] Serve statics from Nginx container
 - [x] Production deployment instructions in README
 - [x] Migrate archive files
@@ -21,8 +21,8 @@
 - [x] Configure load balancer
 - [x] Reverse proxy server with Nginx
 - [x] SSL in reverse proxy or load balancer
-- [ ] In case products was upgraded to products2 migrate the tables (Ejm: ALTER TABLE products_logo RENAME TO products2_logo;) 
-- [ ] In case of products upgraded to products2 fake the migrations (./manage.py migrate products2 --fake) 
+- [x] In case products was upgraded to products2 migrate the tables (Ejm: ALTER TABLE products_logo RENAME TO products2_logo;) 
+- [x] In case of products upgraded to products2 fake the migrations (./manage.py migrate products2 --fake) 
 - [ ] Change Django site name and domain
 - [ ] Update Django superuser credentials
 - [ ] Protected Flower monitoring
