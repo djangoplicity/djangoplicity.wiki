@@ -39,7 +39,7 @@
 - [ ] Update DNS records of old domain
 - [x] Redirect www to non-www
 - [x] Configure Firewall in Droplet
-- [ ] Test restart policies
+- [x] Test restart policies
 - [x] Support legacy media URLs
 - [ ] Update domain and display name of Django Site
 
