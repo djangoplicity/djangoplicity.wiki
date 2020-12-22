@@ -38,10 +38,13 @@
 - [ ] Perform manual testing checklist
 - [ ] Update DNS records of old domain
 - [x] Redirect www to non-www
-- [ ] Ensure ESO's dependencies server keeps maintained
 - [x] Configure Firewall in Droplet
 - [ ] Test restart policies
 - [x] Support legacy media URLs
+- [ ] Update domain and display name of Django Site
+
+## NEXT
+
 - [ ] Protected archives in NGINX
 - [ ] Update newsletters forms to save to new Mailchimp/Contacts
-- [ ] Update domain and display name of Django Site
+- [ ] Ensure ESO's dependencies server keeps maintained
