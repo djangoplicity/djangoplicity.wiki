@@ -27,21 +27,22 @@
 - [ ] Update Django superuser credentials
 - [x] Flower in /admin/tasks/ using Nginx
 - [ ] Config Memcached
-- [ ] Config SMTP server credentials for sending transactional emails
+- [x] Config SMTP server credentials for sending transactional emails
 - [ ] YouTube API Config
 - [x] When having the domain configured, update ALLOWED_HOSTS and Nginx server names
 - [ ] Configure URLs scheme when having HTTPS
 - [ ] Configure Newsletters
-- [x] Configure and test CDN
-- [ ] Update CDN credentials to new account
-- [ ] Configure ImageMagick policy.xml
+- [ ] Configure and test CDN
+- [x] Update CDN credentials to new account
+- [x] Configure ImageMagick policy.xml
 - [ ] Perform manual testing checklist
-- [ ] Update DNS records of old domain
 - [x] Redirect www to non-www
 - [x] Configure Firewall in Droplet
 - [x] Test restart policies
 - [x] Support legacy media URLs
 - [ ] Update domain and display name of Django Site
+- [ ] Update DNS records of old domain
+- [ ] Redirect old domain to new
 
 ## NEXT
 
