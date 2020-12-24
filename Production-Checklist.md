@@ -23,7 +23,6 @@
 - [x] SSL in reverse proxy or load balancer
 - [x] In case products was upgraded to products2 migrate the tables (Ejm: ALTER TABLE products_logo RENAME TO products2_logo;) 
 - [x] In case of products upgraded to products2 fake the migrations (./manage.py migrate products2 --fake) 
-- [ ] Change Django site name and domain
 - [ ] Update Django superuser credentials
 - [x] Flower in /admin/tasks/ using Nginx
 - [ ] Config Memcached
@@ -32,16 +31,17 @@
 - [x] When having the domain configured, update ALLOWED_HOSTS and Nginx server names
 - [ ] Configure URLs scheme when having HTTPS
 - [ ] Configure Newsletters
-- [ ] Configure and test CDN
+- [x] Configure and test CDN
 - [x] Update CDN credentials to new account
 - [x] Configure ImageMagick policy.xml
-- [ ] Perform manual testing checklist
 - [x] Redirect www to non-www
 - [x] Configure Firewall in Droplet
 - [x] Test restart policies
 - [x] Support legacy media URLs
+- [x] Create SFTP account for archive importing
 - [ ] Update domain and display name of Django Site
 - [ ] Update DNS records of old domain
+- [ ] Perform manual testing checklist
 - [ ] Redirect old domain to new
 
 ## NEXT
