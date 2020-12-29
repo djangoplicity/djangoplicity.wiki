@@ -276,7 +276,7 @@ output = Popen(args, stdout=PIPE, stderr=PIPE).communicate()[0].split('\n')
 ```
 ### To
 ```python
-output = Popen(args, stdout=PIPE, stderr=PIPE).communicate().decode('utf-8')[0].split('\n')
+output = Popen(args, stdout=PIPE, stderr=PIPE).communicate()[0].decode('utf-8').split('\n')
 ```
 
 ### Documentation
