@@ -261,20 +261,24 @@ m.update(str(uuid).encode("utf-8"))
 - https://stackoverflow.com/questions/7585307/how-to-correct-typeerror-unicode-objects-must-be-encoded-before-hashing
 - https://www.xspdf.com/resolution/51003779.html
 
-## AttributeError: type object 'BeautifulStoneSoup' has no attribute 'HTML_ENTITIES'
+## TypeError: a bytes-like object is required, not 'str'
 
-BeuatifulSoup 4 no longer supports BeautifulStoneSoup and it always encodes HTML_ENTITIES
+In Python 3 there are `bytes` (binary) and `str` (text) objects, former `unicode` type is the same as `str` in Python 3. 
+In Python 3 you convert `str` to bytes using `mystr.encode('utf-8')` or the other way around `mybytes.decode('utf-8')`.
+
+The current TypeError happens when you try to do operations mixin `bytes` and `str`, therefore just convert the bytes objects before operating it with `str`.
+
+In this example the issue happens when using `subprocess` which returns `bytes` by default, then a conversion is required:
 
 ### From
 ```python
-BeautifulStoneSoup(value, convertEntities=BeautifulStoneSoup.HTML_ENTITIES)
+output = Popen(args, stdout=PIPE, stderr=PIPE).communicate()[0].split('\n')
 ```
 ### To
 ```python
-BeautifulSoup(value, 'xml')
+output = Popen(args, stdout=PIPE, stderr=PIPE).communicate().decode('utf-8')[0].split('\n')
 ```
-### Commit
-- https://github.com/djangoplicity/djangoplicity/pull/68/
+
 ### Documentation
-- https://stackoverflow.com/questions/11856011/beautifulsoup-has-no-attribute-html-entities
-- https://www.crummy.com/software/BeautifulSoup/bs4/doc/#entities
+- https://portingguide.readthedocs.io/en/latest/strings.html
+- https://stackoverflow.com/questions/45983589/typeerror-a-bytes-like-object-is-required-not-str-in-subprocess-check-output
