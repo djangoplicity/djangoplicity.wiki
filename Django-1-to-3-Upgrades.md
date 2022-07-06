@@ -1,5 +1,18 @@
 This is a list of manually Upgraded Lines in the process of adding Django 2 Support
 
+## 'django.utils.encoding' object has no attribute 'python_2_unicode_compatible'
+
+This alias was removed on Django 3, install the package "six" from pypi and use the same function from it.
+
+### From
+```python
+from django.utils.encoding import python_2_unicode_compatible
+```
+### To
+```python
+from six import python_2_unicode_compatible
+```
+
 ## django.core.exceptions.ImproperlyConfigured: Passing a 3-tuple to include() is not supported. Pass a 2-tuple containing the list of patterns and app_name, and provide the namespace argument to include() instead.
 
 Since Django 2 passing the urls of a custom admin site doesn't required include as it has removed one of its definitions:
