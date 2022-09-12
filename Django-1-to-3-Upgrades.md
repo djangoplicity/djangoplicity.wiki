@@ -10,7 +10,7 @@ from django.core.urlresolvers import reverse
 ```
 
 ### To
-```
+```python
 from django.urls import reverse
 ```
 
