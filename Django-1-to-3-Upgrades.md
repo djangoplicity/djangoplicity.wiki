@@ -1,5 +1,19 @@
 This is a list of manually Upgraded Lines in the process of adding Django 2 Support
 
+## ModuleNotFoundError: No module named 'django.core.urlresolvers'
+
+Django 2.0 removes the django.core.urlresolvers module, which was moved to django.urls in version 1.10. You should change any import to use [django.urls](https://docs.djangoproject.com/en/2.0/ref/urlresolvers/#django.urls.reverse) instead, like this:
+
+### From
+```python
+from django.core.urlresolvers import reverse
+```
+
+### To
+```
+from django.urls import reverse
+```
+
 ## 'django.utils.encoding' object has no attribute 'python_2_unicode_compatible'
 
 This alias was removed on Django 3, install the package "six" from pypi and use the same function from it.
