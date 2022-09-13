@@ -1,5 +1,28 @@
 This is a list of manually Upgraded Lines in the process of adding Django 2 Support
 
+## 'functools.partial' object has no attribute '__name__'
+
+A partial function, which is a copy of another function with hardcoded attributes doesn't copy the __name__, __doc__ and other attributes from the original function automatically, therefore we must manually update it.
+
+### From
+```python
+from functools import partial
+
+f = partial(my_func, a=1, b=2)
+```
+
+### To
+```python
+from functools import partial, update_wrapper
+
+f = partial(my_func, a=1, b=2)
+update_wrapper(f, my_func)
+```
+
+### Documentation
+- https://docs.python.org/3/library/functools.html#functools.partial
+- http://louistiao.me/posts/adding-__name__-and-__doc__-attributes-to-functoolspartial-objects/
+
 ## ModuleNotFoundError: No module named 'django.core.urlresolvers'
 
 Django 2.0 removes the django.core.urlresolvers module, which was moved to django.urls in version 1.10. You should change any import to use [django.urls](https://docs.djangoproject.com/en/2.0/ref/urlresolvers/#django.urls.reverse) instead, like this:
