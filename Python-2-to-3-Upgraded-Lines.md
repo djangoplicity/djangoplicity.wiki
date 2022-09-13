@@ -1,3 +1,6 @@
+## Tools
+Official Python 2to3, installed along with Python3: https://docs.python.org/3/library/2to3.html
+
 This is a list of manually Upgraded Lines in the process of adding Python 3 Support
 
 ## ImportError: cannot import name 'force_unicode' from 'django.utils.encoding' 
